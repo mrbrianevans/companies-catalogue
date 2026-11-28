@@ -7,6 +7,7 @@ import { randomUUIDv7 } from "bun";
 import { mkdir } from "fs/promises";
 import { snapshotXbrl } from "./snapshotXbrl.ts";
 import { snapshotCharityData } from "../charity/snapshotCharity.ts";
+import { snapshotFixedwidth } from "./snapshotFixedwidth.ts";
 
 const getSchema = (streamPath: string) => streamPath.replaceAll(/[^a-z0-9_]/gi, "_");
 
@@ -23,7 +24,12 @@ const deleteConditions: Record<string, string> = {
 };
 
 async function main(streamPath: string) {
-  if (!streams.includes(streamPath) && streamPath !== "xbrl" && streamPath !== "charity") {
+  if (
+    !streams.includes(streamPath) &&
+    streamPath !== "xbrl" &&
+    streamPath !== "charity" &&
+    streamPath !== "fixedwidth"
+  ) {
     console.log("stream", streamPath, "not in streams list, skipping");
     return;
   }
@@ -50,6 +56,10 @@ async function main(streamPath: string) {
   }
   if (streamPath === "charity") {
     await snapshotCharityData(connection, productionDatetime);
+    return;
+  }
+  if (streamPath === "fixedwidth") {
+    await snapshotFixedwidth(connection);
     return;
   }
 

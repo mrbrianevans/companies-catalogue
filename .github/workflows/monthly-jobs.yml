@@ -125,6 +125,14 @@ jobs:
           LAKE_BUCKET: ${{ matrix.branch == 'master' && 'companies-stream-lake' || 'dev-companies-stream-lake' }}
           PGDATABASE: ${{ matrix.branch == 'master' && 'cc_prod' || 'cc_dev' }}
 
+      - run: bun snapshots.ts fixedwidth
+        working-directory: lakehouse
+        env:
+          LAKE_BUCKET: ${{ matrix.branch == 'master' && 'companies-stream-lake' || 'dev-companies-stream-lake' }}
+          SNAPSHOT_BUCKET: ${{ matrix.branch == 'master' && 'companies-stream-snapshots' || 'dev-companies-stream-snapshots' }}
+          PRIVATE_SNAPSHOT_BUCKET: ${{ matrix.branch == 'master' && 'companies-stream-snapshots-private' || 'dev-companies-stream-snapshots-private' }}
+          PGDATABASE: ${{ matrix.branch == 'master' && 'cc_prod' || 'cc_dev' }}
+
   xbrl-snapshot:
     name: XBRL snapshot
     needs: ["capture-xbrl-csv"]

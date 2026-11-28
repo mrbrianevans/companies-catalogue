@@ -17,6 +17,7 @@ on:
             "company-exemptions",
             "disqualified-officers",
             "xbrl",
+            "fixedwidth",
           ]
         description: Specify which stream to export a snapshot of
 

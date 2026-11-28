@@ -127,6 +127,7 @@ jobs:
             "company-exemptions",
             "disqualified-officers",
             "charity",
+            "fixedwidth",
           ]
         branch: [master, dev]
 
