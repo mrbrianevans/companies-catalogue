@@ -132,6 +132,7 @@ export async function snapshotFixedwidth(connection: DuckDBConnection) {
           compression: file.compression,
           description: file.description,
           table,
+          product: "prod216",
         };
       }),
     };
@@ -145,7 +146,7 @@ export async function snapshotFixedwidth(connection: DuckDBConnection) {
   );
   if (exported || !upToDate) {
     const manifest = {
-      streamPath: "fixedwidth",
+      product: "parsed-fixedwidth",
       snapshotPublishedAt: new Date().toISOString(),
       tables: Object.keys(tableMetadata),
       tableMetadata,
