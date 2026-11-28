@@ -17,7 +17,7 @@ INSERT INTO fixedwidth.prod216_persons BY NAME (
            nullif(trim("Person Postcode"), '')                                       AS person_postcode,
            -- partial date of birth is YYYYMM
            year(try_strptime(trim("Partial Date of Birth"), '%Y%m'))::SMALLINT       AS partial_date_of_birth_year,
-           month(try_strptime(trim("Partial Date of Birth"), '%Y%m'))::TINYINT       AS partial_date_of_birth_month
+           month(try_strptime(trim("Partial Date of Birth"), '%Y%m'))::TINYINT       AS partial_date_of_birth_month,
            try_strptime(trim("Full Date of Birth"), '%Y%m%d')::DATE                  AS full_date_of_birth,
            nullif(trim(Title), '')                                                   AS title,
            nullif(trim(Forenames), '')                                               AS forenames,
