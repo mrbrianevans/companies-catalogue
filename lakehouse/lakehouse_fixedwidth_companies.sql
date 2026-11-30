@@ -10,8 +10,15 @@ FROM fixedwidth.prod216_companies;
 INSERT INTO fixedwidth.prod216_companies BY NAME (
     SELECT regexp_extract(getvariable('file'), '(\d{4}-\d{2}-\d{2})\.parquet$', 1)::DATE AS production_date,
            TRIM("Company Number")                                                    AS company_number,
-    --TODO: map to readable enum
-           NULLIF(TRIM("Company Status"), '')                                        AS company_status,
+
+           CASE
+    WHEN "Company Status" = 'C' THEN 'converted-closed'
+    WHEN "Company Status" = 'D' THEN 'dissolved'
+    WHEN "Company Status" = 'L' THEN 'liquidation'
+    WHEN "Company Status" = 'R' THEN 'receivership'
+    --TODO: need to check if there are any other possible status that could be implied here.
+    ELSE 'active'
+    END     AS company_status,
            NULLIF(TRIM("Company Name"), '')                                          AS company_name
     FROM read_parquet(getvariable('file'))
 );
